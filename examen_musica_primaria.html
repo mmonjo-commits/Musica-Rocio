@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Examen de Música y Currículo — Educación Primaria · Nivel Avanzado</title>
+<style>
+  :root{
+    --tinta:#1c2530;
+    --tinta-suave:#3d4753;
+    --linea:#d9dee4;
+    --acento:#7a1f2b;
+    --acento-claro:#f3e9ea;
+    --correcta:#1d6b3f;
+    --correcta-fondo:#eaf4ee;
+    --fondo:#fbfaf7;
+    --papel:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--fondo);
+    color:var(--tinta);
+    font-family:"Georgia","Cambria","Times New Roman",serif;
+    font-size:17px;
+    line-height:1.6;
+  }
+  .hoja{
+    max-width:880px;
+    margin:0 auto;
+    padding:48px 56px 80px;
+    background:var(--papel);
+    box-shadow:0 1px 6px rgba(0,0,0,.07);
+  }
+  header{
+    border-bottom:3px double var(--acento);
+    padding-bottom:18px;
+    margin-bottom:8px;
+  }
+  header .institucion{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:.78rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--acento);
+    font-weight:700;
+  }
+  header h1{
+    font-size:1.65rem;
+    margin:.25em 0 .1em;
+    line-height:1.2;
+  }
+  header .subtitulo{
+    font-style:italic;
+    color:var(--tinta-suave);
+    font-size:1rem;
+  }
+  .meta{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:.82rem;
+    color:var(--tinta-suave);
+    margin:18px 0 30px;
+    padding:14px 18px;
+    background:var(--acento-claro);
+    border-left:4px solid var(--acento);
+    line-height:1.55;
+  }
+  .meta strong{color:var(--acento);}
+  h2.seccion{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:1.05rem;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:var(--acento);
+    border-bottom:1px solid var(--linea);
+    padding-bottom:6px;
+    margin:46px 0 26px;
+  }
+  .pregunta{
+    margin:0 0 34px;
+    padding:0 0 6px;
+  }
+  .pregunta .num{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-weight:700;
+    color:var(--acento);
+    font-size:.95rem;
+    display:inline-block;
+    margin-bottom:4px;
+  }
+  .pregunta .bloque{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:.7rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:#9aa3ad;
+    margin-left:10px;
+  }
+  .enunciado{margin:2px 0 14px;}
+  .ref{font-style:italic;color:var(--tinta-suave);}
+  ol.opciones{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  ol.opciones li{
+    position:relative;
+    padding:7px 10px 7px 42px;
+    margin:5px 0;
+    border:1px solid transparent;
+    border-radius:4px;
+  }
+  ol.opciones li::before{
+    content:attr(data-letra);
+    position:absolute;
+    left:8px;
+    top:7px;
+    width:24px;
+    height:24px;
+    line-height:24px;
+    text-align:center;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-weight:700;
+    font-size:.85rem;
+    border:1.5px solid var(--tinta-suave);
+    border-radius:50%;
+    color:var(--tinta-suave);
+  }
+  ol.opciones li:hover{background:#f7f5f1;}
+
+  /* Solucionario */
+  .solucionario{margin-top:60px;border-top:3px double var(--acento);padding-top:10px;}
+  .clave-tabla{
+    width:100%;
+    border-collapse:collapse;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:.9rem;
+    margin:18px 0 34px;
+  }
+  .clave-tabla th,.clave-tabla td{
+    border:1px solid var(--linea);
+    padding:8px 6px;
+    text-align:center;
+  }
+  .clave-tabla th{background:var(--acento-claro);color:var(--acento);}
+  .clave-tabla td.sol{font-weight:700;color:var(--correcta);}
+  .resumen-clave{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:.82rem;
+    color:var(--tinta-suave);
+    margin-bottom:30px;
+  }
+  .just{
+    margin:0 0 26px;
+    padding:16px 20px;
+    background:#fcfbf9;
+    border:1px solid var(--linea);
+    border-left:4px solid var(--correcta);
+    border-radius:4px;
+  }
+  .just .cab{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-weight:700;
+    font-size:.95rem;
+    margin-bottom:6px;
+  }
+  .just .cab .ok{
+    display:inline-block;
+    background:var(--correcta-fondo);
+    color:var(--correcta);
+    border:1px solid var(--correcta);
+    border-radius:3px;
+    padding:1px 8px;
+    margin-left:8px;
+    font-size:.82rem;
+  }
+  .just p{margin:.5em 0;font-size:.96rem;}
+  .just .distractores{
+    font-size:.9rem;
+    color:var(--tinta-suave);
+    margin-top:8px;
+    padding-top:8px;
+    border-top:1px dotted var(--linea);
+  }
+  .just .distractores b{color:var(--acento);}
+  footer{
+    margin-top:50px;
+    padding-top:14px;
+    border-top:1px solid var(--linea);
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:.78rem;
+    color:#9aa3ad;
+    text-align:center;
+  }
+  @media print{
+    body{background:#fff;}
+    .hoja{box-shadow:none;padding:0;}
+    ol.opciones li:hover{background:none;}
+  }
+  @media (max-width:640px){
+    .hoja{padding:26px 18px 50px;}
+    body{font-size:16px;}
+  }
+</style>
+</head>
+<body>
+<div class="hoja">
+
+  <header>
+    <div class="institucion">Educación Musical en Educación Primaria · Facultad de Educación</div>
+    <h1>Prueba de evaluación avanzada — Lenguaje musical, análisis y didáctica</h1>
+    <div class="subtitulo">Examen tipo test de alta exigencia · Detalle fino, excepciones y análisis de partitura</div>
+  </header>
+
+  <div class="meta">
+    <strong>Instrucciones.</strong> 16 preguntas de opción múltiple. Una sola respuesta correcta por pregunta.
+    Las preguntas exigen distinguir matices conceptuales, terminología precisa y excepciones del temario.
+    Se recomienda leer cada enunciado completo: varias opciones contienen afirmaciones <em>parcialmente</em> ciertas
+    pero globalmente incorrectas. &nbsp;|&nbsp; <strong>Fuentes:</strong> Apuntes de la asignatura y Módulo Docente — Primaria.
+    &nbsp;|&nbsp; <strong>Puntuación orientativa:</strong> +1 acierto / &minus;0,33 error.
+  </div>
+
+  <!-- ============ PREGUNTAS ============ -->
+
+  <div class="pregunta">
+    <span class="num">Pregunta 1</span><span class="bloque">Parámetros del sonido</span>
+    <p class="enunciado">Un estudiante sostiene que &ldquo;los cuatro parámetros o cualidades del sonido son la <em>altura</em>, la <em>intensidad</em>, la <em>duración</em> y el <em>ritmo</em>&rdquo;. ¿Qué error contiene la afirmación?</p>
+    <ol class="opciones">
+      <li data-letra="A">El ritmo no es un parámetro del sonido, sino un <em>elemento de la música</em>; el cuarto parámetro que falta es el <em>timbre</em>.</li>
+      <li data-letra="B">No hay error: el ritmo es un parámetro temporal del sonido junto a la duración.</li>
+      <li data-letra="C">El error está en la intensidad, que es un elemento de la música y no un parámetro del sonido.</li>
+      <li data-letra="D">El error es que falta la <em>melodía</em> como quinto parámetro del sonido.</li>
+    </ol>
+  </div>
+
+  <div class="pregunta">
+    <span class="num">Pregunta 2</span><span class="bloque">Parámetros del sonido · Acústica</span>
+    <p class="enunciado">En relación con el <em>timbre</em>, los armónicos y la onda sinusoidal, señala la afirmación rigurosamente correcta:</p>
+    <ol class="opciones">
+      <li data-letra="A">&ldquo;Armónicos&rdquo; y &ldquo;armonía&rdquo; son sinónimos, ya que ambos designan sonidos que suenan de forma simultánea.</li>
+      <li data-letra="B">El timbre depende del <em>espectro</em> (frecuencia fundamental + armónicos o formantes); la onda sinusoidal es el único sonido puro, carente de armónicos.</li>
+      <li data-letra="C">Una onda sinusoidal es la que contiene el mayor número de armónicos posible, por eso se percibe como un sonido &ldquo;rico&rdquo;.</li>
+      <li data-letra="D">El timbre se define físicamente por la <em>amplitud</em> de la onda.</li>
+    </ol>
+  </div>
+
+  <div class="pregunta">
+    <span class="num">Pregunta 3</span><span class="bloque">Sonido determinado / indeterminado</span>
+    <p class="enunciado">Desde el punto de vista físico-acústico, ¿qué distingue propiamente a un sonido <em>determinado</em> de uno <em>indeterminado</em>?</p>
+    <ol class="opciones">
+      <li data-letra="A">El determinado posee siempre mayor amplitud y el indeterminado, menor.</li>
+      <li data-letra="B">El determinado es siempre más agudo que el indeterminado.</li>
+      <li data-letra="C">El determinado tiene una <em>altura reconocible</em> porque su vibración es <em>regular y periódica</em>; el indeterminado carece de altura clara por presentar una <em>vibración irregular</em>.</li>
+      <li data-letra="D">El determinado solo lo producen instrumentos de metal; el indeterminado, instrumentos de madera.</li>
+    </ol>
+  </div>
+
+  <div class="pregunta">
+    <span class="num">Pregunta 4</span><span class="bloque">Sonido determinado / indeterminado · Aplicación</span>
+    <p class="enunciado">Sobre los sonidos indeterminados y semi-indeterminados y su uso musical, ¿cuál es la afirmación correcta?</p>
+    <ol class="opciones">
+      <li data-letra="A">Los cencerros son un ejemplo claro y puro de sonido determinado y afinado.</li>
+      <li data-letra="B">Ningún compositor culto ha empleado nunca el ruido como material musical.</li>
+      <li data-letra="C">Las maracas producen un sonido determinado mediante la agitación.</li>
+      <li data-letra="D">Los cencerros se consideran sonidos <em>semi-indeterminados</em>; y aunque la música tradicional occidental se basa en sonidos determinados, compositores de los s. XX&ndash;XXI utilizan el ruido como material musical.</li>
+    </ol>
+  </div>
+
+  <div class="pregunta">
+    <span class="num">Pregunta 5</span><span class="bloque">Relación Tempo&ndash;Ritmo · Agógica</span>
+    <p class="enunciado">Un docente aplica un <em>accelerando</em> a una canción ya aprendida. ¿Qué le ocurre al ritmo y por qué?</p>
+    <ol class="opciones">
+      <li data-letra="A">El ritmo pasa a ser binario al aumentar la velocidad.</li>
+      <li data-letra="B">El ritmo cambia, porque las figuras se transforman en otras de menor valor.</li>
+      <li data-letra="C">El ritmo desaparece y solo permanece el pulso.</li>
+      <li data-letra="D">El ritmo <em>no</em> se modifica: se mantiene idéntico aunque se condense en el tiempo, igual que una fotocopia reducida conserva las proporciones del original.</li>
+    </ol>
+  </div>
+
+  <div class="pregunta">
+    <span class="num">Pregunta 6</span><span class="bloque">Tempo&ndash;Ritmo · Subdivisión y compás</span>
+    <p class="enunciado">Respecto a la diferencia entre compases <em>simples</em> y <em>compuestos</em>, ¿cuál es la afirmación correcta?</p>
+    <ol class="opciones">
+      <li data-letra="A">En los compuestos el pulso se subdivide en <em>tres</em> partes, el pulso real equivale a una figura con <em>puntillo</em>, y su cifra superior es múltiplo de 3 <em>mayor que 3</em> (6, 9, 12&hellip;).</li>
+      <li data-letra="B">En los compases simples el pulso se subdivide en tres partes iguales.</li>
+      <li data-letra="C">El 3/4 es un compás compuesto, porque su cifra superior es 3.</li>
+      <li data-letra="D">En los compuestos, la cifra inferior indica el número de pulsos por compás.</li>
+    </ol>
+  </div>
+
+  <div class="pregunta">
+    <span class="num">Pregunta 7</span><span class="bloque">Análisis de partitura</span>
+    <p class="enunciado">En la partitura de <span class="ref">&laquo;Tengo una muñeca&raquo;</span> (Módulo Docente, ep. 3.6.6, págs. 105&ndash;106) la nota más aguda es <em>La</em> y la más grave es <em>Do</em>. Al calcular el <em>ámbito</em>, el resultado correcto y su justificación son:</p>
+    <ol class="opciones">
+      <li data-letra="A">Quinta, porque entre ambas notas se cuentan cinco espacios y líneas del pentagrama.</li>
+      <li data-letra="B">Sexta, porque al contar <em>todas</em> las notas incluyendo la inicial y la final (do-re-mi-fa-sol-la) se obtienen seis grados.</li>
+      <li data-letra="C">Octava, porque <em>La</em> y <em>Do</em> pertenecen a octavas distintas.</li>
+      <li data-letra="D">Tercera, contando únicamente los grados conjuntos intermedios.</li>
+    </ol>
+  </div>
+
+  <div class="pregunta">
+    <span class="num">Pregunta 8</span><span class="bloque">Análisis de partitura</span>
+    <p class="enunciado">Sobre la misma canción <span class="ref">&laquo;Tengo una muñeca&raquo;</span> y su entorno en el Módulo, señala la opción correcta:</p>
+    <ol class="opciones">
+      <li data-letra="A">Está escrita en compás de 4/4 y su ámbito es de octava.</li>
+      <li data-letra="B">Su nota más aguda (<em>La</em>) se sitúa en la primera línea adicional inferior del pentagrama.</li>
+      <li data-letra="C">Está escrita en compás de 3/4; la nota más aguda (<em>La</em>) ocupa el segundo espacio y la más grave (<em>Do</em>) la primera línea adicional inferior; además, <em>Samba Le lé</em> comparte con ella un ámbito de sexta.</li>
+      <li data-letra="D">Su ámbito coincide con el de <em>Samba de una sola nota</em>, cuya estrofa se construye sobre dos alturas.</li>
+    </ol>
+  </div>
+
+  <div class="pregunta">
+    <span class="num">Pregunta 9</span><span class="bloque">Análisis de partitura · Forma</span>
+    <p class="enunciado">Un alumno debe clasificar la <em>forma</em> de varias canciones del Módulo (ep. 3.6.7). ¿Cuál es la asociación íntegramente correcta?</p>
+    <ol class="opciones">
+      <li data-letra="A"><em>Al alimón</em> = forma lied (a&nbsp;b&nbsp;a).</li>
+      <li data-letra="B"><em>La tía Mónica</em> = forma estrófica con dos semifrases casi idénticas (A: a&nbsp;a&prime;).</li>
+      <li data-letra="C"><em>Estaba una pastora</em> = A: a&nbsp;a&prime; (semifrases muy parecidas); <em>La tía Mónica</em> = A: a&nbsp;b (fragmentos diferentes); <em>Ron, ron, ron</em> = lied (a&nbsp;b&nbsp;a); y <em>Un tallarín</em> = canción de motivo (fa-do-re), siendo además la única que <em>no</em> procede de la tradición oral.</li>
+      <li data-letra="D"><em>Ron, ron, ron</em> = forma de estrofa y estribillo, igual que <em>El tío Tintaina</em>.</li>
+    </ol>
+  </div>
+
+  <div class="pregunta">
+    <span class="num">Pregunta 10</span><span class="bloque">Tesitura y extensión</span>
+    <p class="enunciado">Sobre la diferencia teórica entre <em>extensión</em> y <em>tesitura</em>, ¿cuál es la afirmación correcta?</p>
+    <ol class="opciones">
+      <li data-letra="A">La tesitura es siempre más amplia que la extensión.</li>
+      <li data-letra="B">Extensión y tesitura son sinónimos exactos para todos los autores.</li>
+      <li data-letra="C">Una voz no educada alcanza unas tres octavas de tesitura.</li>
+      <li data-letra="D">La <em>extensión</em> es el conjunto total de frecuencias que la voz puede emitir, mientras la <em>tesitura</em> es el rango en que se desenvuelve con comodidad; la extensión es siempre más amplia que la tesitura.</li>
+    </ol>
+  </div>
+
+  <div class="pregunta">
+    <span class="num">Pregunta 11</span><span class="bloque">Tesitura · Voz infantil y rol docente</span>
+    <p class="enunciado">Respecto a la voz infantil y a la actuación vocal del docente al cantar, ¿cuál es la afirmación correcta?</p>
+    <ol class="opciones">
+      <li data-letra="A">Conviene cantar <em>para</em> los niños y no <em>con</em> ellos, para que cada uno conserve su registro natural; como la frecuencia fundamental infantil es elevada, su tesitura cómoda se sitúa en registros <em>agudos</em>, y una maestra de voz grave puede inducir imitaciones forzadas o desafinación.</li>
+      <li data-letra="B">La tesitura cómoda del niño se localiza en registros graves, similares a los de un adulto.</li>
+      <li data-letra="C">Un maestro de voz masculina, una octava más grave, obliga al niño a forzar la voz hacia el grave.</li>
+      <li data-letra="D">Lo ideal es cantar siempre <em>con</em> los niños, en el mismo registro que el adulto.</li>
+    </ol>
+  </div>
+
+  <div class="pregunta">
+    <span class="num">Pregunta 12</span><span class="bloque">Organología · Idiófonos</span>
+    <p class="enunciado">Sobre la clasificación de los instrumentos Orff de percusión, señala la afirmación correcta:</p>
+    <ol class="opciones">
+      <li data-letra="A">Las maracas, el güiro y los crótalos son <em>membranófonos</em> porque carecen de altura definida.</li>
+      <li data-letra="B">Maracas, güiro, crótalos, claves y triángulo son todos <em>idiófonos de sonido indeterminado</em>, pero se diferencian por su modo de producción del sonido: las maracas se sacuden/agitan, el güiro se raspa, los crótalos se entrechocan y las claves y el triángulo se percuten.</li>
+      <li data-letra="C">El güiro es un membranófono que se percute con baqueta de fieltro.</li>
+      <li data-letra="D">Los idiófonos solo pueden producir sonido golpeándose, nunca raspándose ni sacudiéndose.</li>
+    </ol>
+  </div>
+
+  <div class="pregunta">
+    <span class="num">Pregunta 13</span><span class="bloque">Organología · Idiófonos determinados</span>
+    <p class="enunciado">Sobre los idiófonos de sonido <em>determinado</em> (láminas afinadas sobre caja de resonancia), ¿cuál es la afirmación correcta?</p>
+    <ol class="opciones">
+      <li data-letra="A">El carrillón se fabrica en tres tamaños (soprano, alto y bajo), igual que el xilófono.</li>
+      <li data-letra="B">El metalófono se percute con baquetas duras de madera, porque su sonido es muy breve.</li>
+      <li data-letra="C">El xilófono tiene placas de metal y el metalófono, de madera.</li>
+      <li data-letra="D">El xilófono y el metalófono se fabrican en tres tamaños (soprano, alto y bajo), mientras el carrillón &mdash;el más pequeño&mdash; solo en dos registros (soprano y contralto); el metalófono, de sonido más prolongado, requiere baquetas más suaves (de fieltro).</li>
+    </ol>
+  </div>
+
+  <div class="pregunta">
+    <span class="num">Pregunta 14</span><span class="bloque">Didáctica · Metodología del canto</span>
+    <p class="enunciado">Acerca de la metodología para enseñar una canción (presentación global y fragmentación progresiva), ¿cuál es la afirmación correcta?</p>
+    <ol class="opciones">
+      <li data-letra="A">Se comienza fragmentando la canción en sílabas antes de que los niños la escuchen completa.</li>
+      <li data-letra="B">Se inicia con una <em>presentación global</em> (el maestro canta la canción completa) y luego se <em>fragmenta</em> en secciones breves que se encadenan; mientras los niños repiten, el maestro <em>no canta</em>, sino que escucha activamente para detectar dificultades.</li>
+      <li data-letra="C">El maestro debe cantar siempre simultáneamente con los niños durante las repeticiones, para reforzar la afinación.</li>
+      <li data-letra="D">La fragmentación debe preceder siempre a cualquier escucha global de la pieza.</li>
+    </ol>
+  </div>
+
+  <div class="pregunta">
+    <span class="num">Pregunta 15</span><span class="bloque">Didáctica · Elección del repertorio</span>
+    <p class="enunciado">Entre los criterios de selección del repertorio, ¿cuál refleja correctamente lo planteado en el temario?</p>
+    <ol class="opciones">
+      <li data-letra="A">Conviene emplear exclusivamente canciones muy conocidas, pues garantizan el aprendizaje.</li>
+      <li data-letra="B">Solo deben usarse canciones en modo mayor, para no confundir al alumnado.</li>
+      <li data-letra="C">Debe evitarse abusar de canciones archiconocidas (aportan poco reto y pueden excluir al alumnado de otras culturas), buscar calidad y variedad &mdash;incluyendo modos menores y otras culturas&mdash; y recuperar el folclore con mirada crítica, sin aceptar acríticamente todo lo heredado.</li>
+      <li data-letra="D">La dificultad debe ser siempre máxima para estimular al alumnado, aunque genere frustración.</li>
+    </ol>
+  </div>
+
+  <div class="pregunta">
+    <span class="num">Pregunta 16</span><span class="bloque">Las danzas en el aula</span>
+    <p class="enunciado">Respecto a la danza y al movimiento corporal en el aula, ¿cuál es la afirmación correcta?</p>
+    <ol class="opciones">
+      <li data-letra="A">La danza desarrolla la sincronización grupal, el pulso compartido, la memoria motriz, la organización temporo-espacial y la estructuración formal del movimiento; y, según su forma de realizarse, se distinguen canciones de gestos (en el sitio), en corro, con desplazamientos (marchas, giros, relevos, filas), para coreografías, narrativas y con acompañamientos rítmicos.</li>
+      <li data-letra="B">La danza solo trabaja la coordinación motriz, sin relación con el procesamiento temporal.</li>
+      <li data-letra="C">Las canciones de gestos implican siempre grandes desplazamientos por el aula.</li>
+      <li data-letra="D">El rondó rítmico responde a un esquema fijo A-A-A-A, sin contrastes.</li>
+    </ol>
+  </div>
+
+  <!-- ============ SOLUCIONARIO ============ -->
+
+  <section class="solucionario">
+    <h2 class="seccion">Solucionario y justificación</h2>
+
+    <table class="clave-tabla">
+      <tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th></tr>
+      <tr>
+        <td class="sol">A</td><td class="sol">B</td><td class="sol">C</td><td class="sol">D</td>
+        <td class="sol">D</td><td class="sol">A</td><td class="sol">B</td><td class="sol">C</td>
+        <td class="sol">C</td><td class="sol">D</td><td class="sol">A</td><td class="sol">B</td>
+        <td class="sol">D</td><td class="sol">B</td><td class="sol">C</td><td class="sol">A</td>
+      </tr>
+    </table>
+    <p class="resumen-clave">Distribución de aciertos: <strong>A = 4</strong> (P1, P6, P11, P16) · <strong>B = 4</strong> (P2, P7, P12, P14) · <strong>C = 4</strong> (P3, P8, P9, P15) · <strong>D = 4</strong> (P4, P5, P10, P13).</p>
+
+    <div class="just">
+      <div class="cab">Pregunta 1 <span class="ok">Correcta: A</span></div>
+      <p>Los <em>parámetros o cualidades del sonido</em> son exactamente cuatro y todos necesarios para que un sonido exista: altura, intensidad, duración y <em>timbre</em>. El ritmo, la melodía y la velocidad (tempo) son <em>elementos de la música</em>, no parámetros del sonido.</p>
+      <p class="distractores"><b>B</b> confunde elemento musical con parámetro acústico. <b>C</b> es falsa: la intensidad sí es un parámetro (amplitud). <b>D</b> incurre en el mismo error que el enunciado, presentando la melodía &mdash;un elemento&mdash; como parámetro.</p>
+    </div>
+
+    <div class="just">
+      <div class="cab">Pregunta 2 <span class="ok">Correcta: B</span></div>
+      <p>El timbre se corresponde físicamente con el <em>espectro</em>: la síntesis de la frecuencia fundamental y sus armónicos (formantes). La <em>onda sinusoidal</em> es el único sonido puro, sin armónicos (diapasón, generación electrónica).</p>
+      <p class="distractores"><b>A</b> es la trampa clásica: el temario advierte expresamente de no confundir &ldquo;armónicos&rdquo; (componentes de un sonido) con &ldquo;armonía&rdquo; (elemento de la música). <b>C</b> invierte la realidad: la sinusoide <em>no</em> tiene armónicos. <b>D</b> describe la <em>intensidad</em>, no el timbre.</p>
+    </div>
+
+    <div class="just">
+      <div class="cab">Pregunta 3 <span class="ok">Correcta: C</span></div>
+      <p>El criterio que define el sonido determinado es la <em>altura reconocible</em>, asociada a una vibración <em>regular y periódica</em>; el indeterminado carece de altura clara por su vibración <em>irregular</em>.</p>
+      <p class="distractores"><b>A</b> alude a la amplitud (intensidad), que es independiente del carácter determinado/indeterminado. <b>B</b> confunde altura concreta con registro agudo. <b>D</b> liga erróneamente el fenómeno al material: hay idiófonos de metal indeterminados (triángulo) y de madera determinados (xilófono).</p>
+    </div>
+
+    <div class="just">
+      <div class="cab">Pregunta 4 <span class="ok">Correcta: D</span></div>
+      <p>Los cencerros se clasifican como sonidos <em>semi-indeterminados</em>; y, pese a que la tradición occidental se asienta en sonidos determinados, los compositores de los s. XX&ndash;XXI incorporan el ruido como material musical legítimo.</p>
+      <p class="distractores"><b>A</b> es falsa: el cencerro es semi-indeterminado, no determinado puro. <b>B</b> es contradicha por la propia historia de la música contemporánea. <b>C</b> es falsa: las maracas son de sonido <em>indeterminado</em>.</p>
+    </div>
+
+    <div class="just">
+      <div class="cab">Pregunta 5 <span class="ok">Correcta: D</span></div>
+      <p>Modificar el <em>tempo</em> (velocidad del pulso) no altera el <em>ritmo</em>: la organización rítmica permanece idéntica, solo se dilata o condensa en el tiempo. La analogía del temario es la fotocopia ampliada/reducida, que conserva las proporciones del original.</p>
+      <p class="distractores"><b>A</b>, <b>B</b> y <b>C</b> presuponen falsamente que la agógica transforma las relaciones de duración; el cambio de velocidad es independiente de la estructura rítmica y del carácter binario/ternario.</p>
+    </div>
+
+    <div class="just">
+      <div class="cab">Pregunta 6 <span class="ok">Correcta: A</span></div>
+      <p>En los compases <em>compuestos</em> el pulso se subdivide en tres partes, el pulso real es una figura con puntillo que agrupa esas tres subdivisiones, y la cifra superior es múltiplo de 3 <em>mayor que 3</em> (6, 9, 12&hellip;).</p>
+      <p class="distractores"><b>B</b> describe la subdivisión ternaria, propia de los compuestos, atribuyéndola a los simples. <b>C</b> es la trampa numérica: 3/4 es <em>simple ternario</em>, porque 3 no es &ldquo;mayor que 3&rdquo;. <b>D</b> confunde el significado de las cifras: en los compuestos la inferior indica la figura de la <em>subdivisión</em>, no el número de pulsos.</p>
+    </div>
+
+    <div class="just">
+      <div class="cab">Pregunta 7 <span class="ok">Correcta: B</span></div>
+      <p>El cálculo de intervalos cuenta <em>todas</em> las notas comprendidas entre los dos sonidos, incluyendo la inicial y la final: do(1)-re(2)-mi(3)-fa(4)-sol(5)-la(6) = <em>sexta</em>. El Módulo lo confirma expresamente para esta canción.</p>
+      <p class="distractores"><b>A</b> es el error más frecuente: contar &ldquo;huecos&rdquo; en lugar de notas da 5, pero el intervalo se nombra por el número de grados, no de espacios. <b>C</b> supone, sin base, que están en octavas distintas. <b>D</b> ignora las notas extremas y solo cuenta intermedias.</p>
+    </div>
+
+    <div class="just">
+      <div class="cab">Pregunta 8 <span class="ok">Correcta: C</span></div>
+      <p>La canción está en 3/4; la nota más aguda <em>La</em> ocupa el segundo espacio y la más grave <em>Do</em> la primera línea adicional inferior, de donde resulta el ámbito de sexta. El Módulo señala además que <em>Samba Le lé</em> tiene ese mismo ámbito de sexta.</p>
+      <p class="distractores"><b>A</b> falla en compás y ámbito. <b>B</b> invierte las posiciones (es la grave, no la aguda, la que está en la línea adicional inferior). <b>D</b> es el distractor fino: <em>Samba de una sola nota</em> construye su estrofa sobre dos alturas, pero <em>su</em> ámbito no es el de sexta de &ldquo;Tengo una muñeca&rdquo;.</p>
+    </div>
+
+    <div class="just">
+      <div class="cab">Pregunta 9 <span class="ok">Correcta: C</span></div>
+      <p>Asociación íntegra y exacta según el ep. 3.6.7: <em>Estaba una pastora</em> (A: a a&prime;), <em>La tía Mónica</em> (A: a b), <em>Ron, ron, ron</em> (lied a b a) y <em>Un tallarín</em> (canción de motivo fa-do-re). El detalle &ldquo;capcioso&rdquo; adicional &mdash;correcto&mdash; es que <em>Un tallarín</em> es la excepción explícita: la única que <em>no</em> pertenece a la tradición oral.</p>
+      <p class="distractores"><b>A</b> es falsa: <em>Al alimón</em> es forma estrófica de una sola frase A. <b>B</b> confunde <em>La tía Mónica</em> (a b) con el esquema de semifrases a a&prime;. <b>D</b> atribuye a <em>Ron, ron, ron</em> la estructura de estrofa-estribillo, que corresponde a <em>El tío Tintaina</em>.</p>
+    </div>
+
+    <div class="just">
+      <div class="cab">Pregunta 10 <span class="ok">Correcta: D</span></div>
+      <p>La <em>extensión</em> es el conjunto total de frecuencias emisibles por la voz; la <em>tesitura</em>, el rango cómodo dentro de esa extensión. Por definición, la extensión es siempre más amplia que la tesitura.</p>
+      <p class="distractores"><b>A</b> invierte la relación. <b>B</b> es inexacta: aunque algunos autores los usan como sinónimos, el temario los diferencia con claridad. <b>C</b> es falsa: la voz no educada ronda una octava (o menos) de tesitura; las tres octavas se refieren a la extensión máxima de la voz humana.</p>
+    </div>
+
+    <div class="just">
+      <div class="cab">Pregunta 11 <span class="ok">Correcta: A</span></div>
+      <p>La elevada frecuencia fundamental infantil sitúa la tesitura cómoda en registros agudos; por ello se recomienda cantar <em>para</em> los niños (no <em>con</em> ellos) para no arrastrarlos a registros graves, y una maestra de voz grave &mdash;cercana e &ldquo;imitable&rdquo;&mdash; puede provocar imitación literal, esfuerzo vocal y desafinación.</p>
+      <p class="distractores"><b>B</b> contradice la fisiología de la voz infantil. <b>C</b> es la trampa: el maestro de voz masculina, al estar una octava más abajo, hace que los niños cambien de octava <em>espontáneamente</em> y sin problema; el riesgo está en la voz femenina grave, no en la masculina. <b>D</b> recomienda justo lo desaconsejado.</p>
+    </div>
+
+    <div class="just">
+      <div class="cab">Pregunta 12 <span class="ok">Correcta: B</span></div>
+      <p>Maracas, güiro, crótalos, claves y triángulo son todos <em>idiófonos</em> de sonido indeterminado; lo que los diferencia es el modo de hacerlos sonar: agitar/sacudir (maracas), raspar (güiro), entrechocar (crótalos) y percutir (claves, triángulo).</p>
+      <p class="distractores"><b>A</b> los clasifica erróneamente como membranófonos (estos necesitan parche). <b>C</b> es doblemente falsa: el güiro es idiófono y se raspa, no se percute con fieltro. <b>D</b> niega que los idiófonos puedan sacudirse o raspar, cuando precisamente esa variedad de modos los define.</p>
+    </div>
+
+    <div class="just">
+      <div class="cab">Pregunta 13 <span class="ok">Correcta: D</span></div>
+      <p>Xilófono y metalófono se fabrican en tres tamaños (soprano, alto, bajo); el carrillón, el más pequeño, solo en dos registros (soprano y contralto). Como el sonido del metalófono es más prolongado, requiere baquetas más suaves (de fieltro).</p>
+      <p class="distractores"><b>A</b> atribuye al carrillón los tres tamaños del xilófono. <b>B</b> es falsa: el sonido del metalófono es prolongado (no breve) y por ello exige baquetas suaves. <b>C</b> invierte los materiales (xilófono = madera; metalófono = metal).</p>
+    </div>
+
+    <div class="just">
+      <div class="cab">Pregunta 14 <span class="ok">Correcta: B</span></div>
+      <p>La secuencia metodológica es: presentación global (el maestro canta la canción entera) &rarr; fragmentación en secciones breves &rarr; repetición y encadenamiento. Durante las repeticiones de los niños, el maestro <em>no canta</em>: practica escucha activa para detectar dificultades.</p>
+      <p class="distractores"><b>A</b> y <b>D</b> invierten el proceso: la global precede a la fragmentación. <b>C</b> contradice la indicación expresa de que el maestro no debe cantar mientras escucha, pues hacerlo le impediría detectar errores.</p>
+    </div>
+
+    <div class="just">
+      <div class="cab">Pregunta 15 <span class="ok">Correcta: C</span></div>
+      <p>Reúne con precisión los criterios del ep. 3.1: evitar el abuso de lo archiconocido (poco reto y posible exclusión del alumnado de otras culturas), buscar calidad, variedad de modos y culturas, y recuperar el folclore con mirada crítica.</p>
+      <p class="distractores"><b>A</b> contraviene el criterio de novedad/reto. <b>B</b> niega la variedad de modos (menores, modales). <b>D</b> confunde reto adecuado con dificultad excesiva, que el temario asocia a la frustración.</p>
+    </div>
+
+    <div class="just">
+      <div class="cab">Pregunta 16 <span class="ok">Correcta: A</span></div>
+      <p>Enumera correctamente tanto las capacidades que desarrolla la danza (sincronización grupal, pulso compartido, memoria motriz, organización temporo-espacial, estructuración formal del movimiento) como la tipología de canciones según su forma de realización.</p>
+      <p class="distractores"><b>B</b> reduce indebidamente la danza a coordinación motriz, ignorando el procesamiento temporal. <b>C</b> es falsa: las canciones de gestos se ejecutan &ldquo;en el sitio&rdquo;, sin grandes desplazamientos. <b>D</b> describe mal el rondó rítmico, cuyo esquema (p. ej. A-B-A-C-A) se basa precisamente en el contraste entre la frase principal y otras diferentes.</p>
+    </div>
+
+  </section>
+
+  <footer>
+    16 ítems · Distribución equilibrada de claves (4&middot;4&middot;4&middot;4) · Material de evaluación basado en los Apuntes y el Módulo Docente de la asignatura.
+  </footer>
+
+</div>
+</body>
+</html>
